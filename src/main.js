@@ -299,7 +299,7 @@ const render = ({ profile, projects, collaborators }) => {
           <h2>Let's build something<br /><em>worth playing.</em></h2>
           <div class="contact-actions">
             ${typeof linkedIn?.link === 'string' && /^https?:\/\//i.test(linkedIn.link) ? `<a class="primary-button" href="${escapeHTML(linkedIn.link)}" target="_blank" rel="noreferrer">Start a conversation ${icon('arrow', 18)}</a>` : ''}
-            ${discord ? `<span>or find me on <strong>${escapeHTML(discord.name)}</strong></span>` : ''}
+            ${discord ? `<span>or find me on <strong>${escapeHTML(discord.link)}</strong></span>` : ''}
             ${typeof github?.link === 'string' && /^https?:\/\//i.test(github.link) ? `<a class="contact-github" href="${escapeHTML(github.link)}" target="_blank" rel="noreferrer">${icon('github', 18)} ${escapeHTML(github.name)}</a>` : ''}
           </div>
         </div>
