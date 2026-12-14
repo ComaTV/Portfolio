@@ -126,6 +126,12 @@ const render = ({ profile, projects, collaborators }) => {
   const featured = sortedProjects.find((project) => project.special) || sortedProjects[0];
   const categories = ['All', ...new Set(sortedProjects.map((project) => project.category?.name).filter(Boolean))];
   const githubCount = projects.filter((project) => projectLink(project, 'github')).length;
+  const socialByName = (name) => profile.social.find((item) => (
+    typeof item?.name === 'string' && item.name.toLowerCase().includes(name)
+  ));
+  const linkedIn = socialByName('linkedin');
+  const discord = socialByName('discord');
+  const github = socialByName('github');
 
   document.querySelector('#app').innerHTML = `
     <header class="site-header">
@@ -292,8 +298,9 @@ const render = ({ profile, projects, collaborators }) => {
           <span class="eyebrow">Have a project in mind?</span>
           <h2>Let's build something<br /><em>worth playing.</em></h2>
           <div class="contact-actions">
-            <a class="primary-button" href="https://www.linkedin.com/in/coma-tv-818a102aa" target="_blank" rel="noreferrer">Start a conversation ${icon('arrow', 18)}</a>
-            <span>or find me on <strong>Discord · comatv</strong></span>
+            ${typeof linkedIn?.link === 'string' && /^https?:\/\//i.test(linkedIn.link) ? `<a class="primary-button" href="${escapeHTML(linkedIn.link)}" target="_blank" rel="noreferrer">Start a conversation ${icon('arrow', 18)}</a>` : ''}
+            ${discord ? `<span>or find me on <strong>${escapeHTML(discord.name)}</strong></span>` : ''}
+            ${typeof github?.link === 'string' && /^https?:\/\//i.test(github.link) ? `<a class="contact-github" href="${escapeHTML(github.link)}" target="_blank" rel="noreferrer">${icon('github', 18)} ${escapeHTML(github.name)}</a>` : ''}
           </div>
         </div>
       </section>

@@ -1042,6 +1042,19 @@ img {
   font-weight: 600;
 }
 
+.contact-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.contact-github:hover {
+  opacity: .7;
+}
+
 footer {
   min-height: 130px;
   padding: 38px clamp(24px, 4vw, 72px);
